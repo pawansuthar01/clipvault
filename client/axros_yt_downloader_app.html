@@ -1,0 +1,799 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #E53935;
+    --red-light: #FFEBEE;
+    --red-dark: #B71C1C;
+    --bg: #F9F9F9;
+    --card: #FFFFFF;
+    --text: #1A1A1A;
+    --muted: #888;
+    --border: rgba(0,0,0,0.08);
+    --pill-bg: #F0F0F0;
+  }
+
+  body { background: transparent; }
+
+  #app {
+    width: 360px;
+    min-height: 720px;
+    background: var(--bg);
+    border-radius: 36px;
+    overflow: hidden;
+    margin: 0 auto;
+    position: relative;
+    font-family: 'DM Sans', sans-serif;
+    border: 1px solid rgba(0,0,0,0.1);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+
+  .screen {
+    display: none;
+    width: 100%;
+    min-height: 720px;
+    flex-direction: column;
+    position: relative;
+  }
+  .screen.active { display: flex; }
+
+  /* ===== ONBOARDING ===== */
+  .ob-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .ob-slide {
+    display: none;
+    flex-direction: column;
+    height: 720px;
+  }
+  .ob-slide.active { display: flex; }
+
+  .ob-art {
+    height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ob-art-1 { background: #1A1A2E; }
+  .ob-art-2 { background: #0D1B2A; }
+  .ob-art-3 { background: #12100E; }
+
+  .ob-art svg { width: 100%; height: 100%; position: absolute; top: 0; left: 0; }
+
+  .ob-body {
+    flex: 1;
+    background: #fff;
+    border-radius: 32px 32px 0 0;
+    margin-top: -24px;
+    padding: 36px 28px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ob-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--red-light);
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+    width: fit-content;
+    font-family: 'Syne', sans-serif;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .ob-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .ob-title span { color: var(--red); }
+
+  .ob-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .ob-dots {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .ob-dot {
+    width: 6px; height: 6px;
+    border-radius: 3px;
+    background: #E0E0E0;
+    transition: all 0.3s;
+  }
+  .ob-dot.active {
+    width: 20px;
+    background: var(--red);
+  }
+
+  .ob-btn {
+    margin-top: auto;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 16px;
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: opacity 0.2s;
+  }
+  .ob-btn:hover { opacity: 0.9; }
+
+  .ob-skip {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    text-align: center;
+    padding: 8px;
+    margin-top: 8px;
+  }
+
+  /* ===== MAIN SCREEN ===== */
+  .header {
+    padding: 52px 24px 20px;
+    background: #fff;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .logo-icon {
+    width: 26px; height: 26px;
+    border-radius: 8px;
+    background: #0B0E13;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+  }
+  .avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #E53935, #FF6B6B);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+  }
+  .header-sub {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .input-card {
+    margin: 0 16px 16px;
+    background: #fff;
+    border-radius: 20px;
+    padding: 16px;
+    border: 1px solid var(--border);
+  }
+  .input-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-family: 'Syne', sans-serif;
+    margin-bottom: 8px;
+  }
+  .input-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .url-input {
+    flex: 1;
+    background: #F5F5F5;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+  }
+  .url-input::placeholder { color: #BBB; }
+  .paste-btn {
+    background: var(--red-light);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .format-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .fmt-pill {
+    flex: 1;
+    background: var(--pill-bg);
+    border: 1.5px solid transparent;
+    border-radius: 10px;
+    padding: 8px 0;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    transition: all 0.2s;
+  }
+  .fmt-pill.active {
+    background: #FFF;
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  .quality-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .quality-row::-webkit-scrollbar { display: none; }
+  .q-chip {
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    background: var(--pill-bg);
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: 'Syne', sans-serif;
+    border: 1.5px solid transparent;
+    transition: all 0.2s;
+  }
+  .q-chip.active {
+    background: #FFF;
+    color: var(--red);
+    border-color: var(--red);
+  }
+
+  .dl-btn {
+    width: 100%;
+    margin-top: 14px;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: opacity 0.2s;
+  }
+  .dl-btn:hover { opacity: 0.9; }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    padding: 0 20px 10px;
+  }
+
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 16px;
+    overflow-y: auto;
+    max-height: 260px;
+  }
+  .history-list::-webkit-scrollbar { display: none; }
+
+  .hist-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--border);
+  }
+  .thumb {
+    width: 50px;
+    height: 36px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+  .thumb-1 { background: #1A1A2E; }
+  .thumb-2 { background: #0D1B2A; }
+  .thumb-3 { background: #1C1C1C; }
+
+  .hist-info { flex: 1; min-width: 0; }
+  .hist-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 2px;
+  }
+  .hist-meta {
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    gap: 6px;
+  }
+  .hist-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+  }
+  .badge-done { background: #E8F5E9; color: #388E3C; }
+  .badge-prog { background: var(--red-light); color: var(--red); }
+
+  .hist-dl {
+    width: 32px; height: 32px;
+    border-radius: 10px;
+    background: var(--red-light);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--red);
+    cursor: pointer;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .bottom-nav {
+    position: sticky;
+    bottom: 0;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    display: flex;
+    padding: 10px 0 18px;
+  }
+  .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 0;
+    color: #CCC;
+    font-size: 10px;
+    font-family: 'DM Sans', sans-serif;
+    transition: color 0.2s;
+  }
+  .nav-item.active { color: var(--red); }
+  .nav-icon { font-size: 20px; }
+
+  /* progress bar */
+  .progress-wrap {
+    background: #F0F0F0;
+    border-radius: 6px;
+    height: 4px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--red);
+    border-radius: 6px;
+    width: 65%;
+    animation: prog 2s ease-in-out infinite alternate;
+  }
+  @keyframes prog { from { width: 10%; } to { width: 90%; } }
+
+  .main-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 8px;
+  }
+  .main-scroll::-webkit-scrollbar { display: none; }
+</style>
+
+<div id="app">
+
+  <!-- SCREEN 1: ONBOARDING -->
+  <div class="screen active" id="screen-onboard">
+    <div class="ob-wrap">
+
+      <!-- Slide 1 -->
+      <div class="ob-slide active" id="slide-0">
+        <div class="ob-art ob-art-1">
+          <svg viewBox="0 0 360 340" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="180" cy="170" r="120" fill="rgba(229,57,53,0.08)"/>
+            <circle cx="180" cy="170" r="80" fill="rgba(229,57,53,0.12)"/>
+            <circle cx="180" cy="170" r="50" fill="rgba(229,57,53,0.2)"/>
+            <rect x="140" y="148" width="80" height="50" rx="10" fill="#E53935" opacity="0.9"/>
+            <polygon points="168,163 168,183 188,173" fill="#fff"/>
+            <rect x="60" y="80" width="60" height="36" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+            <text x="75" y="103" fill="rgba(255,255,255,0.5)" font-size="10" font-family="monospace">4K</text>
+            <rect x="240" y="100" width="60" height="36" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+            <text x="255" y="123" fill="rgba(255,255,255,0.5)" font-size="10" font-family="monospace">MP4</text>
+            <rect x="80" y="220" width="60" height="36" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+            <text x="95" y="243" fill="rgba(255,255,255,0.5)" font-size="10" font-family="monospace">MP3</text>
+            <rect x="220" y="210" width="60" height="36" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+            <text x="235" y="233" fill="rgba(255,255,255,0.5)" font-size="10" font-family="monospace">1080</text>
+            <line x1="120" y1="98" x2="148" y2="155" stroke="rgba(229,57,53,0.3)" stroke-width="1"/>
+            <line x1="240" y1="118" x2="212" y2="155" stroke="rgba(229,57,53,0.3)" stroke-width="1"/>
+            <line x1="110" y1="238" x2="148" y2="185" stroke="rgba(229,57,53,0.3)" stroke-width="1"/>
+            <line x1="220" y1="228" x2="212" y2="185" stroke="rgba(229,57,53,0.3)" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="ob-body">
+          <div class="ob-dots">
+            <div class="ob-dot active"></div>
+            <div class="ob-dot"></div>
+            <div class="ob-dot"></div>
+          </div>
+          <div class="ob-tag">
+            <i class="ti ti-bolt" aria-hidden="true"></i> Axros
+          </div>
+          <div class="ob-title">Download Any<br><span>YouTube Video</span></div>
+          <div class="ob-desc">Paste a link and grab your video in seconds. MP4, MP3, 4K — your choice.</div>
+          <button class="ob-btn" onclick="nextSlide()">
+            Get Started <i class="ti ti-arrow-right" aria-hidden="true"></i>
+          </button>
+          <button class="ob-skip" onclick="goMain()">Skip intro</button>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="ob-slide" id="slide-1">
+        <div class="ob-art ob-art-2">
+          <svg viewBox="0 0 360 340" xmlns="http://www.w3.org/2000/svg">
+            <rect x="60" y="80" width="240" height="150" rx="14" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+            <rect x="72" y="92" width="236" height="126" rx="10" fill="rgba(255,255,255,0.03)"/>
+            <rect x="80" y="120" width="200" height="8" rx="4" fill="rgba(255,255,255,0.1)"/>
+            <rect x="80" y="136" width="140" height="6" rx="3" fill="rgba(255,255,255,0.07)"/>
+            <rect x="80" y="152" width="200" height="4" rx="2" fill="rgba(229,57,53,0.8)"/>
+            <text x="80" y="175" fill="rgba(255,255,255,0.4)" font-size="10" font-family="monospace">1080p  •  MP4  •  47.2 MB</text>
+            <circle cx="180" cy="245" r="28" fill="#E53935" opacity="0.9"/>
+            <path d="M171 236 L171 254 L189 245 Z" fill="#fff"/>
+          </svg>
+        </div>
+        <div class="ob-body">
+          <div class="ob-dots">
+            <div class="ob-dot"></div>
+            <div class="ob-dot active"></div>
+            <div class="ob-dot"></div>
+          </div>
+          <div class="ob-tag">
+            <i class="ti ti-settings" aria-hidden="true"></i> Quality
+          </div>
+          <div class="ob-title">Choose Your<br><span>Quality & Format</span></div>
+          <div class="ob-desc">From 144p to 4K. Video or audio only. Pick exactly what you need.</div>
+          <button class="ob-btn" onclick="nextSlide()">
+            Continue <i class="ti ti-arrow-right" aria-hidden="true"></i>
+          </button>
+          <button class="ob-skip" onclick="goMain()">Skip intro</button>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="ob-slide" id="slide-2">
+        <div class="ob-art ob-art-3">
+          <svg viewBox="0 0 360 340" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="180" cy="155" r="50" fill="rgba(229,57,53,0.15)" stroke="rgba(229,57,53,0.3)" stroke-width="1"/>
+            <path d="M155 155 L155 175 L195 175 L195 155" stroke="rgba(255,255,255,0.7)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M165 155 L165 135 L195 135" stroke="rgba(255,255,255,0.7)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M185 128 L195 135 L185 142" fill="rgba(229,57,53,0.8)"/>
+            <rect x="60" y="220" width="100" height="55" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+            <rect x="67" y="228" width="86" height="5" rx="2.5" fill="rgba(255,255,255,0.15)"/>
+            <rect x="67" y="237" width="60" height="5" rx="2.5" fill="rgba(255,255,255,0.1)"/>
+            <rect x="67" y="249" width="86" height="4" rx="2" fill="rgba(229,57,53,0.6)"/>
+            <rect x="200" y="220" width="100" height="55" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+            <rect x="207" y="228" width="86" height="5" rx="2.5" fill="rgba(255,255,255,0.15)"/>
+            <rect x="207" y="237" width="60" height="5" rx="2.5" fill="rgba(255,255,255,0.1)"/>
+            <text x="207" y="268" fill="rgba(56,142,60,0.9)" font-size="9" font-family="monospace">✓ Done</text>
+          </svg>
+        </div>
+        <div class="ob-body">
+          <div class="ob-dots">
+            <div class="ob-dot"></div>
+            <div class="ob-dot"></div>
+            <div class="ob-dot active"></div>
+          </div>
+          <div class="ob-tag">
+            <i class="ti ti-history" aria-hidden="true"></i> History
+          </div>
+          <div class="ob-title">Track All Your<br><span>Downloads</span></div>
+          <div class="ob-desc">Every download saved. Access your history anytime and re-download with one tap.</div>
+          <button class="ob-btn" onclick="goMain()">
+            Start Downloading <i class="ti ti-download" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SCREEN 2: MAIN APP -->
+  <div class="screen" id="screen-main">
+    <div class="header">
+      <div class="header-top">
+        <div class="logo">
+          <i class="ti ti-home logo-icon" aria-hidden="true"></i>
+          Axros
+        </div>
+        <div class="avatar">YT</div>
+      </div>
+      <div class="header-sub">What do you want to save today?</div>
+    </div>
+
+    <div class="main-scroll">
+      <div class="input-card">
+        <div class="input-label">YouTube Link</div>
+        <div class="input-row">
+          <input class="url-input" id="urlInput" type="text" placeholder="https://youtube.com/watch?v=..." />
+          <button class="paste-btn" onclick="pasteUrl()">
+            <i class="ti ti-clipboard" aria-hidden="true"></i> Paste
+          </button>
+        </div>
+
+        <div class="format-row">
+          <div class="fmt-pill active" onclick="selectFmt(this, 'Video')">
+            <i class="ti ti-video" aria-hidden="true"></i> Video
+          </div>
+          <div class="fmt-pill" onclick="selectFmt(this, 'Audio')">
+            <i class="ti ti-music" aria-hidden="true"></i> Audio
+          </div>
+          <div class="fmt-pill" onclick="selectFmt(this, 'Shorts')">
+            <i class="ti ti-device-mobile" aria-hidden="true"></i> Shorts
+          </div>
+        </div>
+
+        <div class="quality-row" id="qualityRow">
+          <div class="q-chip active" onclick="selectQ(this)">4K</div>
+          <div class="q-chip" onclick="selectQ(this)">1080p</div>
+          <div class="q-chip" onclick="selectQ(this)">720p</div>
+          <div class="q-chip" onclick="selectQ(this)">480p</div>
+          <div class="q-chip" onclick="selectQ(this)">360p</div>
+          <div class="q-chip" onclick="selectQ(this)">144p</div>
+        </div>
+
+        <button class="dl-btn" onclick="startDownload()">
+          <i class="ti ti-download" aria-hidden="true"></i>
+          Download Now
+        </button>
+      </div>
+
+      <div class="section-title">Recent Downloads</div>
+      <div class="history-list">
+
+        <div class="hist-card">
+          <div class="thumb thumb-1" style="font-size:16px;">🎵</div>
+          <div class="hist-info">
+            <div class="hist-title">Lofi Hip Hop - Beats to Study To</div>
+            <div class="hist-meta">
+              <span class="hist-badge badge-prog">Downloading…</span>
+              <span>65%</span>
+            </div>
+            <div class="progress-wrap"><div class="progress-bar"></div></div>
+          </div>
+          <button class="hist-dl"><i class="ti ti-x" aria-hidden="true"></i></button>
+        </div>
+
+        <div class="hist-card">
+          <div class="thumb thumb-2" style="font-size:16px;">🎬</div>
+          <div class="hist-info">
+            <div class="hist-title">Top 10 React Tips in 2025</div>
+            <div class="hist-meta">
+              <span class="hist-badge badge-done">Done</span>
+              <span>1080p · 124 MB</span>
+            </div>
+          </div>
+          <button class="hist-dl"><i class="ti ti-download" aria-hidden="true"></i></button>
+        </div>
+
+        <div class="hist-card">
+          <div class="thumb thumb-3" style="font-size:16px;">🌿</div>
+          <div class="hist-info">
+            <div class="hist-title">Morning Meditation - 10 Minutes</div>
+            <div class="hist-meta">
+              <span class="hist-badge badge-done">Done</span>
+              <span>Audio · 8.4 MB</span>
+            </div>
+          </div>
+          <button class="hist-dl"><i class="ti ti-download" aria-hidden="true"></i></button>
+        </div>
+
+        <div class="hist-card">
+          <div class="thumb thumb-1" style="font-size:16px;">🚀</div>
+          <div class="hist-info">
+            <div class="hist-title">SpaceX Starship Full Launch</div>
+            <div class="hist-meta">
+              <span class="hist-badge badge-done">Done</span>
+              <span>4K · 680 MB</span>
+            </div>
+          </div>
+          <button class="hist-dl"><i class="ti ti-download" aria-hidden="true"></i></button>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="bottom-nav">
+      <button class="nav-item active" onclick="setNav(this)">
+        <i class="ti ti-home nav-icon" aria-hidden="true"></i>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" onclick="setNav(this)">
+        <i class="ti ti-history nav-icon" aria-hidden="true"></i>
+        <span>History</span>
+      </button>
+      <button class="nav-item" onclick="setNav(this)">
+        <i class="ti ti-folder nav-icon" aria-hidden="true"></i>
+        <span>Saved</span>
+      </button>
+      <button class="nav-item" onclick="setNav(this)">
+        <i class="ti ti-settings nav-icon" aria-hidden="true"></i>
+        <span>Settings</span>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let currentSlide = 0;
+
+  function nextSlide() {
+    const slides = document.querySelectorAll('.ob-slide');
+    slides[currentSlide].classList.remove('active');
+    currentSlide++;
+    if (currentSlide >= slides.length) { goMain(); return; }
+    slides[currentSlide].classList.add('active');
+    updateDots();
+  }
+
+  function updateDots() {
+    document.querySelectorAll('.ob-dots').forEach(wrap => {
+      wrap.querySelectorAll('.ob-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === currentSlide);
+      });
+    });
+  }
+
+  function goMain() {
+    document.getElementById('screen-onboard').classList.remove('active');
+    document.getElementById('screen-main').classList.add('active');
+  }
+
+  function selectFmt(el, fmt) {
+    document.querySelectorAll('.fmt-pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    const qRow = document.getElementById('qualityRow');
+    if (fmt === 'Audio') {
+      qRow.innerHTML = '<div class="q-chip active" onclick="selectQ(this)">MP3</div><div class="q-chip" onclick="selectQ(this)">FLAC</div><div class="q-chip" onclick="selectQ(this)">WAV</div><div class="q-chip" onclick="selectQ(this)">AAC</div>';
+    } else {
+      qRow.innerHTML = '<div class="q-chip active" onclick="selectQ(this)">4K</div><div class="q-chip" onclick="selectQ(this)">1080p</div><div class="q-chip" onclick="selectQ(this)">720p</div><div class="q-chip" onclick="selectQ(this)">480p</div><div class="q-chip" onclick="selectQ(this)">360p</div><div class="q-chip" onclick="selectQ(this)">144p</div>';
+    }
+  }
+
+  function selectQ(el) {
+    el.closest('.quality-row').querySelectorAll('.q-chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function pasteUrl() {
+    const input = document.getElementById('urlInput');
+    const demos = [
+      'https://youtube.com/watch?v=dQw4w9WgXcQ',
+      'https://youtube.com/watch?v=JGwWNGJdvx8',
+      'https://youtube.com/shorts/abc123xyz'
+    ];
+    input.value = demos[Math.floor(Math.random() * demos.length)];
+    input.style.color = '#E53935';
+    setTimeout(() => input.style.color = '', 600);
+  }
+
+  function startDownload() {
+    const input = document.getElementById('urlInput');
+    const url = input.value.trim();
+    const btn = document.querySelector('.dl-btn');
+
+    if (!url) {
+      input.style.outline = '2px solid #E53935';
+      input.placeholder = 'Please paste a YouTube link first!';
+      setTimeout(() => { input.style.outline = ''; input.placeholder = 'https://youtube.com/watch?v=...'; }, 2000);
+      return;
+    }
+
+    btn.innerHTML = '<i class="ti ti-loader" aria-hidden="true" style="animation: spin 1s linear infinite;"></i> Fetching info…';
+    btn.disabled = true;
+    btn.style.opacity = '0.8';
+
+    setTimeout(() => {
+      btn.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i> Added to Queue!';
+      btn.style.background = '#388E3C';
+      input.value = '';
+      setTimeout(() => {
+        btn.innerHTML = '<i class="ti ti-download" aria-hidden="true"></i> Download Now';
+        btn.style.background = '';
+        btn.disabled = false;
+        btn.style.opacity = '';
+      }, 2500);
+    }, 1800);
+  }
+
+  function setNav(el) {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    el.classList.add('active');
+  }
+</script>
+
+<style>
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+</style>

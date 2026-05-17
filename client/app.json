@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "ClipVault",
+    "slug": "clipvault",
+    "scheme": "axros",
+    "version": "1.0.16",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "assetBundlePatterns": ["**/*"],
+
+    "plugins": [
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.794056615111-atmvjqd6ripjv4g1p6sq069921dlkgv1"
+        }
+      ]
+    ],
+
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.axros.app"
+    },
+
+    "android": {
+      "package": "com.axros.app",
+      "versionCode": 17,
+      "adaptiveIcon": {
+        
+        "backgroundColor": "#0B0E13"
+      }
+    },
+
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
